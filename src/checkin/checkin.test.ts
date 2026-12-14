@@ -25,7 +25,26 @@ describe("check-in bay", () => {
   it("shows the car for a known VIN", async () => {
     const res = await fetch(`${baseUrl}/checkin?vin=5NWEC0042SA000118`);
     expect(res.status).toBe(200);
-    expect(await res.text()).toContain("2025 Northwind EV Crossover");
+    const html = await res.text();
+    expect(html).toContain("2025 Northwind EV Crossover");
+    expect(html).toContain("Open recall on file");
+    expect(html).toContain("NWEC-RC-0042: Battery coolant valve");
+  });
+
+  it("reports no open recalls for a car with only closed recalls", async () => {
+    const res = await fetch(`${baseUrl}/checkin?vin=5NWEC0042RA000077`);
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain("No open recalls on file.");
+    expect(html).not.toContain("NWEC-RC-0039");
+  });
+
+  it("reports an unknown recall status for a vehicle not on file", async () => {
+    const res = await fetch(`${baseUrl}/checkin?vin=%205nwec0042ra000043%20`);
+    expect(res.status).toBe(404);
+    const html = await res.text();
+    expect(html).toContain("Vehicle not found; recall status is unknown.");
+    expect(html).toContain('value="5NWEC0042RA000043"');
   });
 
   it("escapes what the advisor typed", async () => {

@@ -27,6 +27,22 @@ describe("GET /recalls/{vin}", () => {
   it("accepts a lowercase VIN with spaces around it", async () => {
     const res = await fetch(`${baseUrl}/recalls/%205nwec0042ra000042%20`);
     expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ vin: "5NWEC0042RA000042" });
+  });
+
+  it("returns closed recalls as well as open recalls", async () => {
+    const res = await fetch(`${baseUrl}/recalls/5NWEC0042RA000077`);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({
+      vin: "5NWEC0042RA000077",
+      recalls: [{ id: "NWEC-RC-0039", status: "closed" }],
+    });
+  });
+
+  it("returns 404 when a well-formed VIN is not on file", async () => {
+    const res = await fetch(`${baseUrl}/recalls/5NWEC0042RA000043`);
+    expect(res.status).toBe(404);
+    expect(await res.json()).toEqual({ error: "Vehicle not found; recall status is unknown." });
   });
 
   it("returns 400 for a malformed VIN", async () => {

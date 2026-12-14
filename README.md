@@ -45,7 +45,7 @@ The `pit-crew-ci` workflow runs the same commands on every pull request into `ma
 { "vin": "5NWEC0042RA000042", "recalls": [{ "id": "NWEC-RC-0042", "component": "Battery coolant valve", "status": "open" }] }
 ```
 
-A malformed VIN returns 400.
+A malformed VIN returns 400. A well-formed VIN not on file returns 404; its recall status is unknown.
 
 ## Azure
 
