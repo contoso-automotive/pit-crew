@@ -28,6 +28,14 @@ describe("check-in bay", () => {
     expect(await res.text()).toContain("2025 Northwind EV Crossover");
   });
 
+  it("shows a not-found message and the form for an unknown VIN", async () => {
+    const res = await fetch(`${baseUrl}/checkin?vin=5NWEC0042RA000043`);
+    expect(res.status).toBe(404);
+    const html = await res.text();
+    expect(html).toContain("Vehicle not found.");
+    expect(html).toContain('value="5NWEC0042RA000043"');
+  });
+
   it("escapes what the advisor typed", async () => {
     const res = await fetch(`${baseUrl}/checkin?vin=${encodeURIComponent("<script>")}`);
     expect(res.status).toBe(400);
