@@ -26,6 +26,10 @@ checkinRouter.get("/checkin", (req, res) => {
   }
 
   const vehicle = getVehicle(vin);
+  if (!vehicle) {
+    res.status(404).send(page("Check-in bay", `<p class="status status-warn">No vehicle found for this VIN.</p>${form(vin)}`));
+    return;
+  }
   res.send(page("Check-in bay", `
 ${form(vin)}
 <section class="card" aria-label="Vehicle">

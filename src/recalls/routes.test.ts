@@ -29,6 +29,12 @@ describe("GET /recalls/{vin}", () => {
     expect(res.status).toBe(200);
   });
 
+  it("returns 404 with a message for an unknown VIN", async () => {
+    const res = await fetch(`${baseUrl}/recalls/5NWEC0042RA999999`);
+    expect(res.status).toBe(404);
+    expect(await res.json()).toEqual({ error: "No vehicle found for this VIN." });
+  });
+
   it("returns 400 for a malformed VIN", async () => {
     const res = await fetch(`${baseUrl}/recalls/NOT-A-VIN`);
     expect(res.status).toBe(400);
