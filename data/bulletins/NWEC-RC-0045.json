@@ -1,0 +1,14 @@
+{
+  "recallId": "NWEC-RC-0045",
+  "maker": "Northwind Electric Cars",
+  "status": "open",
+  "component": "Rear light connector",
+  "partNumber": "NWEC-PN-5120-RL",
+  "models": ["Northwind EV Sedan"],
+  "modelYears": [2025],
+  "vinPrefixes": ["5NWEC0045RL00012"],
+  "summary": "A loose connector can turn off one rear light.",
+  "remedy": "Replace the rear light connector.",
+  "issued": "2026-12-01",
+  "synthetic": true
+}
