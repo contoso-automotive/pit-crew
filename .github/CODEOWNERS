@@ -1,0 +1,4 @@
+# The last matching pattern wins
+*            @timothywarner
+/src/        @pitcrew-reviewer
+/.github/    @timothywarner
