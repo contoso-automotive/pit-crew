@@ -2,7 +2,7 @@
 import { Router } from "express";
 import { escapeHtml, page } from "../views/layout.js";
 import { isWellFormedVin, normalizeVin } from "../vin/vin.js";
-import { getVehicle } from "../recalls/lookup.js";
+import { getVehicle, openRecallsForVin } from "../recalls/lookup.js";
 
 export const checkinRouter = Router();
 
@@ -26,8 +26,12 @@ checkinRouter.get("/checkin", (req, res) => {
   }
 
   const vehicle = getVehicle(vin);
+  const recallBanners = openRecallsForVin(vin)
+    .map((recall) => `<p class="status status-warn">Open recall: ${escapeHtml(recall.id)}</p>`)
+    .join("\n");
   res.send(page("Check-in bay", `
 ${form(vin)}
+${recallBanners}
 <section class="card" aria-label="Vehicle">
   <p class="label">Vehicle</p>
   <p class="value">${escapeHtml(vehicle.modelYear)} ${escapeHtml(vehicle.model)}</p>

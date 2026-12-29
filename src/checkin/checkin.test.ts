@@ -28,6 +28,23 @@ describe("check-in bay", () => {
     expect(await res.text()).toContain("2025 Northwind EV Crossover");
   });
 
+  it("shows an open recall banner with the recall ID", async () => {
+    const res = await fetch(`${baseUrl}/checkin?vin=5NWEC0042RA000042`);
+    const html = await res.text();
+    expect(res.status).toBe(200);
+    expect(html).toContain("Open recall: NWEC-RC-0042");
+    expect(html).toContain('class="status status-warn"');
+  });
+
+  it("shows no recall banner for a VIN with only closed recalls", async () => {
+    const res = await fetch(`${baseUrl}/checkin?vin=5NWEC0042RA000077`);
+    const html = await res.text();
+    expect(res.status).toBe(200);
+    expect(html).not.toContain("Open recall:");
+    expect(html).not.toContain("NWEC-RC-0039");
+    expect(html).not.toContain('class="status status-warn"');
+  });
+
   it("escapes what the advisor typed", async () => {
     const res = await fetch(`${baseUrl}/checkin?vin=${encodeURIComponent("<script>")}`);
     expect(res.status).toBe(400);
