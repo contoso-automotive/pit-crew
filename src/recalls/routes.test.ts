@@ -24,6 +24,14 @@ describe("GET /recalls/{vin}", () => {
     expect(body.recalls).toContainEqual(expect.objectContaining({ id: "NWEC-RC-0042", status: "open" }));
   });
 
+  it("returns the closed NWEC-RC-0039 recall for a recalled VIN", async () => {
+    const res = await fetch(`${baseUrl}/recalls/5NWEC0042RA000077`);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { vin: string; recalls: { id: string; status: string }[] };
+    expect(body.vin).toBe("5NWEC0042RA000077");
+    expect(body.recalls).toContainEqual(expect.objectContaining({ id: "NWEC-RC-0039", status: "closed" }));
+  });
+
   it("accepts a lowercase VIN with spaces around it", async () => {
     const res = await fetch(`${baseUrl}/recalls/%205nwec0042ra000042%20`);
     expect(res.status).toBe(200);
